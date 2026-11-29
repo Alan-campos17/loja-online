@@ -996,3 +996,51 @@ header .header-2 .icons a#cart-btn{
 .search-hidden{
     display: none !important;
 }
+
+/* ---------- favoritos ---------- */
+
+header .header-2 .icons a#fav-btn{
+    position: relative;
+}
+
+#fav-count{
+    position: absolute;
+    top: -.8rem;
+    right: -1rem;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    padding: 0 .4rem;
+    border-radius: 1rem;
+    background: #ff3300;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.8rem;
+    text-align: center;
+    display: none;
+}
+
+#fav-count.has-items{
+    display: block;
+}
+
+.arrival .box-container .box .overlay a.fa-heart.is-fav{
+    color: #ff3300;
+}
+
+.fav-buy{
+    padding: .6rem 1.2rem;
+    font-size: 1.3rem;
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.fav-remove{
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #ff3300;
+    cursor: pointer;
+}
