@@ -990,3 +990,9 @@ header .header-2 .icons a#cart-btn{
     transform: translate(-50%, 0);
     opacity: 1;
 }
+
+/* ---------- busca de produtos ---------- */
+
+.search-hidden{
+    display: none !important;
+}
