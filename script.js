@@ -179,4 +179,61 @@ $(document).ready(function(){
 
     renderCart();
 
+    /* ---------- busca de produtos ---------- */
+
+    const CATEGORY_WORDS = {
+        phone: 'celular celulares smartphone',
+        laptop: 'notebook notebooks laptop',
+        headphone: 'fone fones headphone',
+        shoes: 'calcado calcados tenis sapato'
+    };
+
+    function normalize(text){
+        return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function searchProducts(){
+        const term = normalize($('#search').val());
+        const words = term === '' ? [] : term.split(/\s+/);
+        let found = 0;
+
+        $('.arrival .box, .gallery .image-container .box').each(function(){
+            const $box = $(this);
+            let text = normalize($box.find('h3').first().text());
+
+            Object.keys(CATEGORY_WORDS).forEach(function(category){
+                if($box.hasClass(category)) text += ' ' + CATEGORY_WORDS[category];
+            });
+
+            const match = words.every(function(word){ return text.indexOf(word) !== -1; });
+            $box.toggleClass('search-hidden', !match);
+            if(match) found++;
+        });
+
+        if(term !== '' && found === 0){
+            toast('nenhum produto encontrado');
+        }
+
+        return { term: term, found: found };
+    }
+
+    $('#search').on('input search', searchProducts);
+
+    $('.form-container form').on('submit', function(e){
+        e.preventDefault();
+        const result = searchProducts();
+
+        if(result.found > 0 && result.term !== ''){
+            const $first = $('.arrival .box, .gallery .image-container .box')
+                .not('.search-hidden').filter(':visible').first();
+            if($first.length){
+                $('html, body').animate({ scrollTop: $first.offset().top - 150 }, 400);
+            }
+        }
+    });
+
+    $('.form-container label').click(function(){
+        $('.form-container form').trigger('submit');
+    });
+
 });
