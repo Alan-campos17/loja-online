@@ -9,6 +9,7 @@ Site de loja virtual feito com HTML, CSS e JavaScript (jQuery). Mostra os produt
 - Seção de produtos novos com botão de adicionar ao carrinho
 - Produto em destaque com troca de imagem
 - Galeria com filtro por categoria (celular, notebook, fone, calçado)
+- **Favoritos**: o coração dos produtos marca ou desmarca, e o coração do topo abre a lista (com botão para mandar o item ao carrinho). Fica salvo no navegador
 - **Carrinho de compras**
   - adicionar produtos pelo ícone de carrinho ou pelo botão "comprar"
   - aumentar, diminuir e remover itens
@@ -73,7 +74,6 @@ Os produtos da seção de novidades usam atributos `data-*` no HTML:
 
 - [ ] Finalizar o pedido pelo WhatsApp
 - [ ] Busca de produtos
-- [ ] Favoritos
 - [ ] Adicionar as imagens que faltam na pasta `images`
 - [ ] Lista de produtos em um arquivo de dados, em vez de escrita direto no HTML
 
