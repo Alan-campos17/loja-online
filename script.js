@@ -118,6 +118,7 @@ $(document).ready(function(){
     }
 
     function openCart(){
+        $('#fav-drawer').removeClass('open').attr('aria-hidden', 'true');
         $('#cart-drawer').addClass('open').attr('aria-hidden', 'false');
         $('#cart-overlay').addClass('open');
     }
@@ -125,6 +126,7 @@ $(document).ready(function(){
     function closeCart(){
         $('#cart-drawer').removeClass('open').attr('aria-hidden', 'true');
         $('#cart-overlay').removeClass('open');
+        $('#fav-drawer').removeClass('open').attr('aria-hidden', 'true');
     }
 
     function toast(message){
@@ -235,5 +237,90 @@ $(document).ready(function(){
     $('.form-container label').click(function(){
         $('.form-container form').trigger('submit');
     });
+
+    /* ---------- favoritos ---------- */
+
+    const FAV_KEY = 'loja-online-favs';
+    let favs = [];
+
+    try {
+        favs = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
+    } catch (e) {
+        favs = [];
+    }
+
+    function isFav(id){
+        return favs.some(function(f){ return f.id === id; });
+    }
+
+    function renderFavs(){
+        const $items = $('#fav-items').empty();
+
+        if(favs.length === 0){
+            $items.append('<p class="cart-empty">você ainda não tem favoritos</p>');
+        }
+
+        favs.forEach(function(item){
+            const $row = $('<div class="cart-item"></div>').attr('data-id', item.id);
+            const $img = $('<img alt="">').attr('src', item.img).on('error', function(){ $(this).css('visibility','hidden'); });
+            const $info = $('<div class="cart-info"></div>')
+                .append($('<h4></h4>').text(item.name))
+                .append($('<span></span>').text(money(item.price)));
+            const $buy = $('<button type="button" class="fav-buy" aria-label="Adicionar ao carrinho">comprar</button>');
+            const $remove = $('<button type="button" class="fav-remove fas fa-trash" aria-label="Remover dos favoritos"></button>');
+
+            $row.append($img, $info, $buy, $remove);
+            $items.append($row);
+        });
+
+        $('#fav-count').text(favs.length).toggleClass('has-items', favs.length > 0);
+
+        $('.arrival .box[data-id]').each(function(){
+            $(this).find('.overlay .fa-heart').toggleClass('is-fav', isFav(String($(this).attr('data-id'))));
+        });
+
+        try {
+            localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+        } catch (e) {}
+    }
+
+    function openFavs(){
+        closeCart();
+        $('#fav-drawer').addClass('open').attr('aria-hidden', 'false');
+        $('#cart-overlay').addClass('open');
+    }
+
+    $(document).on('click', '.arrival .box .overlay .fa-heart', function(e){
+        e.preventDefault();
+        const $box = $(this).closest('.box');
+        const id = String($box.attr('data-id'));
+        const name = $box.attr('data-name');
+
+        if(isFav(id)){
+            favs = favs.filter(function(f){ return f.id !== id; });
+            toast(name + ' removido dos favoritos');
+        }else{
+            favs.push({ id:id, name:name, price:Number($box.attr('data-price')), img:$box.attr('data-img') });
+            toast(name + ' adicionado aos favoritos');
+        }
+        renderFavs();
+    });
+
+    $(document).on('click', '.fav-remove', function(){
+        const id = $(this).closest('.cart-item').attr('data-id');
+        favs = favs.filter(function(f){ return f.id !== id; });
+        renderFavs();
+    });
+
+    $(document).on('click', '.fav-buy', function(){
+        const id = $(this).closest('.cart-item').attr('data-id');
+        const item = favs.find(function(f){ return f.id === id; });
+        if(item) addToCart(item);
+    });
+
+    $('#fav-btn').click(function(e){ e.preventDefault(); openFavs(); });
+    $('#fav-close').click(closeCart);
+
+    renderFavs();
 
 });
