@@ -47,7 +47,7 @@
         </nav>
     
         <div class="icons">
-            <a href="#" class="fas fa-heart"></a>
+            <a href="#" id="fav-btn" class="fas fa-heart" aria-label="Abrir favoritos"><span id="fav-count">0</span></a>
             <a href="#" id="cart-btn" class="fas fa-shopping-cart" aria-label="Abrir carrinho"><span id="cart-count">0</span></a>
             <a href="#" class="fas fa-user"></a>
         </div>
@@ -643,6 +643,13 @@
             <div class="cart-total"><span>total</span> <strong id="cart-total">R$ 0,00</strong></div>
             <button type="button" class="btn" id="cart-clear">limpar</button>
         </div>
+    </aside>
+    <aside class="cart-drawer" id="fav-drawer" aria-hidden="true">
+        <div class="cart-header">
+            <h3>meus favoritos</h3>
+            <button type="button" id="fav-close" class="fas fa-times" aria-label="Fechar favoritos"></button>
+        </div>
+        <div class="cart-items" id="fav-items"></div>
     </aside>
     <div class="cart-toast" id="cart-toast"></div>
 
