@@ -80,3 +80,7 @@ Os produtos da seção de novidades usam atributos `data-*` no HTML:
 ## Licença
 
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## Autor
+
+Criado por **Alan Campos Macena**.
