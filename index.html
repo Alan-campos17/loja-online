@@ -49,7 +49,7 @@
         <div class="icons">
             <a href="#" id="fav-btn" class="fas fa-heart" aria-label="Abrir favoritos"><span id="fav-count">0</span></a>
             <a href="#" id="cart-btn" class="fas fa-shopping-cart" aria-label="Abrir carrinho"><span id="cart-count">0</span></a>
-            <a href="#" class="fas fa-user"></a>
+            <a href="#" id="user-btn" class="fas fa-user" aria-label="Entrar ou criar conta" title="Entrar"></a>
         </div>
     
     </div>
@@ -578,6 +578,25 @@
     
     <!-- newsletter section ends -->
     
+    <!-- feedback section starts  -->
+
+    <section class="feedback" id="feedback">
+        <h1 class="heading"> <span>deixe seu feedback</span> </h1>
+        <div class="feedback-box">
+            <form id="fb-form" class="feedback-form">
+                <label>sua nota</label>
+                <div class="star-input" id="fb-stars" data-value="0"></div>
+                <input type="text" id="fb-name" placeholder="seu nome" maxlength="60" required>
+                <textarea id="fb-text" placeholder="conte como foi sua experiência na loja..." maxlength="500" required></textarea>
+                <button type="submit" class="btn">enviar</button>
+                <a id="fb-mail" class="fb-mail" href="#">enviar também por e-mail</a>
+            </form>
+            <div class="feedback-list" id="fb-list"></div>
+        </div>
+    </section>
+
+    <!-- feedback section ends -->
+
     <!-- footer section starts  -->
     
     <section class="footer">
@@ -614,7 +633,7 @@
     
         </div>
     
-    <h1 class="credit"> Criado por <span>Raniely</span> | inspirado do mr. web designer </h1>
+    <h1 class="credit"> Criado por <span>Alan Campos Macena</span> | inspirado do mr. web designer </h1>
     
     </section>
     
@@ -654,6 +673,116 @@
     <div class="cart-toast" id="cart-toast"></div>
 
     <!-- cart drawer ends -->
+
+    <!-- auth modal starts  -->
+
+    <div class="auth-modal" id="auth-modal" aria-hidden="true">
+        <div class="auth-box" role="dialog" aria-modal="true" aria-label="Entrar ou criar conta">
+            <button type="button" class="auth-close fas fa-times" id="auth-close" aria-label="Fechar"></button>
+            <div class="auth-top"><div class="auth-logo"><i class="fas fa-shopping-bag"></i> minha loja</div></div>
+            <p class="auth-msg" id="auth-msg"></p>
+
+            <div class="auth-view" data-view="login">
+                <button type="button" class="auth-btn auth-social" data-provider="apple"><i class="fab fa-apple"></i> Continuar com a Apple</button>
+                <button type="button" class="auth-btn auth-social" data-provider="google"><i class="fab fa-google"></i> Continuar com o Google</button>
+                <button type="button" class="auth-btn auth-social" data-provider="facebook"><i class="fab fa-facebook"></i> Continuar com o Facebook</button>
+                <button type="button" class="auth-btn auth-email-btn" data-go="email-login">Continuar com e-mail</button>
+                <p class="auth-switch">Não tem conta? <button type="button" class="auth-link" data-go="register">Criar conta</button></p>
+            </div>
+
+            <div class="auth-view" data-view="register">
+                <button type="button" class="auth-btn auth-social" data-provider="apple"><i class="fab fa-apple"></i> Criar conta com a Apple</button>
+                <button type="button" class="auth-btn auth-social" data-provider="google"><i class="fab fa-google"></i> Criar conta com o Google</button>
+                <button type="button" class="auth-btn auth-social" data-provider="facebook"><i class="fab fa-facebook"></i> Criar conta com o Facebook</button>
+                <button type="button" class="auth-btn auth-email-btn" data-go="email-register">Criar conta com e-mail</button>
+                <p class="auth-switch">Já tem conta? <button type="button" class="auth-link" data-go="login">Entrar</button></p>
+            </div>
+
+            <div class="auth-view" data-view="email-login">
+                <form id="auth-login-form">
+                    <input type="email" id="al-email" placeholder="E-mail" required>
+                    <input type="password" id="al-pass" placeholder="Senha" required>
+                    <button type="submit" class="auth-btn">Entrar</button>
+                </form>
+                <p class="auth-switch"><button type="button" class="auth-link" data-go="login">Voltar</button> · <button type="button" class="auth-link" data-go="register">Criar conta</button></p>
+            </div>
+
+            <div class="auth-view" data-view="email-register">
+                <form id="auth-register-form">
+                    <input type="text" id="ar-name" placeholder="Seu nome" maxlength="60" required>
+                    <input type="email" id="ar-email" placeholder="E-mail" required>
+                    <input type="password" id="ar-pass" placeholder="Senha (mínimo 6 caracteres)" minlength="6" required>
+                    <button type="submit" class="auth-btn">Criar conta</button>
+                </form>
+                <p class="auth-switch"><button type="button" class="auth-link" data-go="register">Voltar</button> · <button type="button" class="auth-link" data-go="email-login">Já tenho conta</button></p>
+            </div>
+
+            <div class="auth-view" data-view="account">
+                <p class="auth-hello">Olá, <b id="auth-name"></b></p>
+                <p class="auth-sub" id="auth-sub"></p>
+                <button type="button" class="auth-btn" id="auth-logout">Sair da conta</button>
+            </div>
+
+            <p class="auth-note">Modo demonstração: as contas ficam salvas só neste navegador.</p>
+        </div>
+    </div>
+
+    <!-- auth modal ends -->
+
+    <!-- product page starts  -->
+
+    <div class="product-page" id="product-page" aria-hidden="true">
+        <div class="pp-top">
+            <button type="button" id="pp-back" class="pp-icon"><i class="fas fa-arrow-left"></i> voltar</button>
+            <span class="pp-store">minha loja</span>
+            <button type="button" id="pp-cart" class="pp-icon" aria-label="Abrir carrinho"><i class="fas fa-shopping-cart"></i></button>
+        </div>
+        <div class="pp-wrap">
+            <div class="pp-main">
+                <div class="pp-gallery">
+                    <div class="pp-thumbs" id="pp-thumbs"></div>
+                    <div class="pp-image"><img id="pp-img" alt=""></div>
+                </div>
+                <div class="pp-buy">
+                    <span class="pp-tag">novo</span>
+                    <h2 id="pp-title"></h2>
+                    <div class="pp-rating" id="pp-rating"></div>
+                    <del id="pp-old"></del>
+                    <div class="pp-price"><strong id="pp-price"></strong> <span id="pp-off"></span></div>
+                    <div class="pp-qty">
+                        <span>quantidade</span>
+                        <button type="button" id="pp-minus" aria-label="Diminuir">-</button>
+                        <b id="pp-qty">1</b>
+                        <button type="button" id="pp-plus" aria-label="Aumentar">+</button>
+                    </div>
+                    <button type="button" class="pp-btn pp-primary" id="pp-buy-now">comprar agora</button>
+                    <button type="button" class="pp-btn pp-secondary" id="pp-add">adicionar ao carrinho</button>
+                    <button type="button" class="pp-btn pp-ghost" id="pp-fav"><i class="fas fa-heart"></i> <span>favoritar</span></button>
+                </div>
+            </div>
+            <div class="pp-section">
+                <h3>descrição</h3>
+                <p id="pp-desc"></p>
+            </div>
+            <div class="pp-section">
+                <h3>avaliações</h3>
+                <div class="pp-summary" id="pp-summary"></div>
+                <div class="pp-reviews" id="pp-reviews"></div>
+                <form id="pp-review-form" class="pp-review-form">
+                    <label>avalie este produto</label>
+                    <div class="star-input" id="pp-stars" data-value="0"></div>
+                    <textarea id="pp-review-text" placeholder="escreva um comentário (opcional)" maxlength="500"></textarea>
+                    <button type="submit" class="pp-btn pp-primary">enviar avaliação</button>
+                </form>
+                <div id="pp-review-login" class="pp-review-login">
+                    <span>Entre na sua conta para avaliar.</span>
+                    <button type="button" class="pp-btn pp-secondary" id="pp-review-login-btn">entrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- product page ends -->
 
     <!-- jquery cdn link  -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
