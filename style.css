@@ -1044,3 +1044,554 @@ header .header-2 .icons a#fav-btn{
     color: #ff3300;
     cursor: pointer;
 }
+
+/* ---------- login e cadastro ---------- */
+
+header .header-2 .icons a#user-btn.logged{
+    color: #ff3300;
+}
+
+.auth-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 2200;
+    background: rgba(0,0,0,.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.auth-modal.open{
+    display: flex;
+}
+
+.auth-modal *{
+    text-transform: none;
+}
+
+.auth-box{
+    position: relative;
+    width: 42rem;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 3rem;
+    padding: 1rem 2.4rem 2rem;
+    color: #fff;
+    background:
+        radial-gradient(1px 1px at 18% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 72% 6%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 40% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 88% 24%, #fff, transparent),
+        radial-gradient(1px 1px at 8% 30%, #fff, transparent),
+        #0b0b0d;
+}
+
+.auth-box::before{
+    content: "";
+    position: absolute;
+    left: -35%;
+    top: 12rem;
+    width: 170%;
+    height: 60rem;
+    border-radius: 50%;
+    border-top: .2rem solid rgba(255,225,190,.85);
+    box-shadow: 0 -.2rem 2.4rem rgba(255,190,130,.45);
+    background: radial-gradient(ellipse at 50% 0%, #1a1410, #0b0b0d 60%);
+    pointer-events: none;
+}
+
+.auth-box > *{
+    position: relative;
+    z-index: 1;
+}
+
+.auth-box > .auth-close{
+    position: absolute;
+    top: 1.6rem;
+    right: 1.6rem;
+    z-index: 2;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.auth-top{
+    height: 17rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 2.5rem;
+}
+
+.auth-logo{
+    font-size: 3.2rem;
+    font-weight: 600;
+    letter-spacing: -.05rem;
+}
+
+.auth-msg{
+    min-height: 2.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #ffb199;
+}
+
+.auth-view{
+    display: none;
+}
+
+.auth-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    width: 100%;
+    height: 5.2rem;
+    margin-bottom: 1.2rem;
+    border: none;
+    border-radius: 5rem;
+    background: #fff;
+    color: #111;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-btn i{
+    font-size: 1.9rem;
+}
+
+.auth-btn.auth-email-btn{
+    background: #26262a;
+    color: #fff;
+}
+
+.auth-last{
+    position: absolute;
+    top: -1rem;
+    right: 2.2rem;
+    padding: .2rem 1rem;
+    border: .1rem solid #3a3a40;
+    border-radius: 2rem;
+    background: #111;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.auth-view input{
+    width: 100%;
+    height: 5rem;
+    margin-bottom: 1.2rem;
+    padding: 0 1.6rem;
+    border: .1rem solid #34343a;
+    border-radius: 1.4rem;
+    background: #1d1d21;
+    color: #fff;
+    font-size: 1.6rem;
+    outline: none;
+}
+
+.auth-view input:focus{
+    border-color: #ff3300;
+}
+
+.auth-switch{
+    margin-top: 1.4rem;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #b5b5bb;
+}
+
+.auth-link{
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 1.4rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-hello{
+    margin-bottom: .6rem;
+    text-align: center;
+    font-size: 2.2rem;
+}
+
+.auth-sub{
+    margin-bottom: 2.4rem;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #b5b5bb;
+}
+
+.auth-note{
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #85858c;
+}
+
+/* ---------- estrelas ---------- */
+
+.star-input{
+    display: flex;
+    gap: .4rem;
+    margin: .6rem 0 1.2rem;
+}
+
+.star-input i{
+    font-size: 2.6rem;
+    color: #f5a623;
+    cursor: pointer;
+}
+
+/* ---------- pagina do produto ---------- */
+
+.product-page{
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    overflow-y: auto;
+    background: #ebebeb;
+    display: none;
+}
+
+.product-page.open{
+    display: block;
+}
+
+.product-page *{
+    text-transform: none;
+}
+
+.pp-top{
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2rem;
+    background: #000;
+    color: #fff;
+}
+
+.pp-store{
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.pp-icon{
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.pp-wrap{
+    max-width: 120rem;
+    margin: 0 auto;
+    padding: 1.6rem;
+}
+
+.pp-main, .pp-section{
+    margin-bottom: 1.6rem;
+    border-radius: .6rem;
+    background: #fff;
+    box-shadow: 0 .1rem .2rem rgba(0,0,0,.12);
+}
+
+.pp-main{
+    display: flex;
+    gap: 2.4rem;
+    padding: 2.4rem;
+}
+
+.pp-gallery{
+    flex: 1.4;
+    display: flex;
+    gap: 1.2rem;
+}
+
+.pp-thumbs{
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+
+.pp-thumbs img{
+    width: 6rem;
+    height: 6rem;
+    object-fit: cover;
+    border: .2rem solid #ddd;
+    border-radius: .4rem;
+    cursor: pointer;
+}
+
+.pp-thumbs img.active{
+    border-color: #3483fa;
+}
+
+.pp-image{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30rem;
+}
+
+.pp-image img{
+    max-width: 100%;
+    max-height: 50rem;
+    object-fit: contain;
+}
+
+.pp-buy{
+    flex: 1;
+    min-width: 0;
+    border: .1rem solid #e6e6e6;
+    border-radius: .6rem;
+    padding: 2rem;
+}
+
+.pp-tag{
+    font-size: 1.3rem;
+    color: #666;
+}
+
+.pp-buy h2{
+    margin: .6rem 0 1rem;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #333;
+    text-transform: capitalize;
+}
+
+.pp-rating{
+    margin-bottom: 1.2rem;
+    font-size: 1.4rem;
+    color: #666;
+}
+
+.pp-rating i, .pp-reviews i, .pp-summary i{
+    color: #3483fa;
+}
+
+.pp-buy del{
+    display: block;
+    font-size: 1.5rem;
+    color: #999;
+}
+
+.pp-price strong{
+    font-size: 3.6rem;
+    font-weight: 300;
+    color: #333;
+}
+
+.pp-price span{
+    font-size: 1.5rem;
+    color: #00a650;
+}
+
+.pp-qty{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.6rem 0;
+    font-size: 1.5rem;
+}
+
+.pp-qty button{
+    width: 3rem;
+    height: 3rem;
+    border: .1rem solid #ccc;
+    border-radius: .4rem;
+    background: #fff;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.pp-btn{
+    display: block;
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 1.3rem;
+    border: none;
+    border-radius: .6rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pp-primary{
+    background: #3483fa;
+    color: #fff;
+}
+
+.pp-secondary{
+    background: rgba(65,137,230,.15);
+    color: #3483fa;
+}
+
+.pp-ghost{
+    background: none;
+    color: #666;
+}
+
+.pp-ghost.is-fav i{
+    color: #ff3300;
+}
+
+.pp-section{
+    padding: 2.4rem;
+}
+
+.pp-section h3{
+    margin-bottom: 1.4rem;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: #333;
+    text-transform: capitalize;
+}
+
+.pp-section p, .pp-section label{
+    font-size: 1.5rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.pp-summary{
+    margin-bottom: 1.4rem;
+    font-size: 1.6rem;
+    color: #333;
+}
+
+.pp-review{
+    padding: 1.2rem 0;
+    border-top: .1rem solid #eee;
+}
+
+.pp-review small{
+    margin-left: .8rem;
+    font-size: 1.2rem;
+    color: #999;
+}
+
+.pp-review-form textarea, .feedback-form textarea, .feedback-form input{
+    width: 100%;
+    margin-bottom: 1.2rem;
+    padding: 1.2rem;
+    border: .1rem solid #ccc;
+    border-radius: .6rem;
+    font-size: 1.5rem;
+}
+
+.pp-review-form textarea, .feedback-form textarea{
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.pp-review-form{
+    margin-top: 1.6rem;
+}
+
+.pp-review-login{
+    display: none;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+    font-size: 1.5rem;
+}
+
+.pp-review-login .pp-btn{
+    width: auto;
+    margin: 0;
+    padding: 1rem 2rem;
+}
+
+/* ---------- feedback ---------- */
+
+.feedback{
+    padding: 2rem 9%;
+}
+
+.feedback-box{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+}
+
+.feedback-form, .feedback-list{
+    flex: 1 1 32rem;
+}
+
+.feedback-form label{
+    font-size: 1.6rem;
+    color: #333;
+}
+
+.feedback-form .btn{
+    width: 100%;
+}
+
+.fb-mail{
+    display: block;
+    margin-top: 1rem;
+    font-size: 1.4rem;
+    text-align: center;
+    text-decoration: underline;
+    color: #666;
+    text-transform: none;
+}
+
+.fb-item{
+    margin-bottom: 1.4rem;
+    padding: 1.4rem;
+    border: .1rem solid #ddd;
+    border-radius: .6rem;
+}
+
+.fb-item i{
+    color: #f5a623;
+}
+
+.fb-item p{
+    margin-top: .6rem;
+    font-size: 1.5rem;
+    color: #555;
+    text-transform: none;
+}
+
+.fb-empty{
+    font-size: 1.5rem;
+    color: #888;
+}
+
+@media(max-width:768px){
+    .pp-main{
+        flex-direction: column;
+        padding: 1.4rem;
+    }
+    .pp-gallery{
+        flex-direction: column-reverse;
+    }
+    .pp-thumbs{
+        flex-direction: row;
+    }
+    .feedback{
+        padding: 2rem 4%;
+    }
+    }
